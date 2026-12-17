@@ -10,6 +10,7 @@ validation.
 ## Features
 
 - Real FORCE 2020 well-log sample and generated composite-log illustration
+- Depth-ordered real-well validation against reference lithology
 - K-means clustering as the primary unsupervised electrofacies method
 - Optional majority-based mapping of clusters to reference facies labels
 - Optional Random Forest supervised comparison
@@ -110,6 +111,29 @@ python scripts/plot_real_well_log.py \
   --bottom 2300 \
   --output docs/well_log_illustration.png
 ```
+
+## Real-well validation
+
+The repository includes a depth-ordered validation on real FORCE 2020 well
+15/9-23:
+
+```bash
+python scripts/validate_real_well.py \
+  --input data/15_9-23_FORCE2020.csv \
+  --n-clusters 8 \
+  --train-fraction 0.75 \
+  --output-dir outputs/real_well_validation
+
+python scripts/plot_real_validation.py \
+  --input outputs/real_well_validation/real_well_predictions.csv \
+  --output docs/real_well_validation.png
+```
+
+The validation trains on the upper 75% of measured depth and holds out the
+lower 25%. It reports K-means cluster purity, mapped lithology accuracy, and
+Adjusted Rand Score, plus an optional Random Forest comparison. This is a
+within-well holdout; independent-well validation is needed before geological
+deployment.
 
 ## Real well-log data
 

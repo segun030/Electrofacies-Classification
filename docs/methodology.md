@@ -46,3 +46,20 @@ Set `--random-state` consistently and report the software versions and exact
 feature list. Synthetic examples can demonstrate pipeline behavior but cannot
 validate geological generalization. Real performance should be evaluated on
 held-out wells, intervals, or geological units not used during fitting.
+
+## Real-well validation
+
+The FORCE 2020 well 15/9-23 validation uses GR, RHOB, NPHI, RDEP, and PEF as
+the log features. FORCE 2020 lithology codes are reference labels, not model
+inputs. The K-means model is trained on the upper 75% of measured depth and
+clusters are assigned lithology codes by majority vote in that training
+interval. Prediction is then evaluated on the lower 25%.
+
+This is a one-well, depth-ordered holdout. It is useful for detecting whether
+the clustering separates log patterns in a real interval, but it is not
+independent-well validation. It should not be presented as geological
+deployment accuracy without additional wells.
+
+The Random Forest comparison uses the same upper/lower depth split. It is
+supervised and uses the reference lithology codes during training, unlike
+K-means.

@@ -14,6 +14,10 @@ The source repository is MIT licensed. Verify the FORCE 2020 dataset terms
 before redistribution or commercial use. Record the original Kaggle dataset
 license and provenance in downstream analyses.
 
+This file is used for real-well validation. The lithology code column is a
+reference label for comparison and cluster mapping; GR, RHOB, NPHI, RDEP, and
+PEF are the K-means input features.
+
 ## Synthetic example
 
 `example_well_logs.csv` is synthetic demonstration data. It is generated from
