@@ -127,3 +127,11 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Local package metadata and caches
+*.egg-info/
+__pycache__/
+.pytest_cache/
+
+# Generated outputs
+outputs/
