@@ -9,6 +9,7 @@ validation.
 
 ## Features
 
+- Real FORCE 2020 well-log sample and generated composite-log illustration
 - K-means clustering as the primary unsupervised electrofacies method
 - Optional majority-based mapping of clusters to reference facies labels
 - Optional Random Forest supervised comparison
@@ -96,6 +97,17 @@ python scripts/plot_well_logs.py \
   --input outputs/classified_wells.csv \
   --well-id demo_well_1 \
   --classified-column classified_facies \
+  --output docs/synthetic_well_log_illustration.png
+```
+
+Create the real-well composite-log illustration:
+
+```bash
+python scripts/plot_real_well_log.py \
+  --input data/15_9-23_FORCE2020.csv \
+  --well "15/9-23" \
+  --top 2000 \
+  --bottom 2300 \
   --output docs/well_log_illustration.png
 ```
 

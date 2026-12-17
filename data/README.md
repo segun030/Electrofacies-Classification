@@ -1,5 +1,21 @@
 # Data
 
+## Real example
+
+`15_9-23_FORCE2020.csv` is a real sample from the FORCE 2020 Lithology
+Prediction Dataset. It contains well 15/9-23, as distributed in the public
+community sample repository by WMFAIZ and used as a common FORCE 2020
+visualization example.
+
+Source repository:
+https://github.com/wanmuhammadfaizzaki/Well-Log-Visualization
+
+The source repository is MIT licensed. Verify the FORCE 2020 dataset terms
+before redistribution or commercial use. Record the original Kaggle dataset
+license and provenance in downstream analyses.
+
+## Synthetic example
+
 `example_well_logs.csv` is synthetic demonstration data. It is generated from
 five intentionally separated electrofacies distributions and includes a small
 amount of missing data. It must not be interpreted as actual petrophysical,
