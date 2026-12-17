@@ -16,8 +16,8 @@ unsupervised training silhouette score. An ARI label permutation test returned
 `p ≈ 0.005`.
 
 The K-means track in the figure uses the requested **user-defined visual
-interpretation**: Cluster 0 = Sand - 1, Cluster 1 = Shale - 2, and Cluster 2 =
-Limestone - 3. This is a display annotation only, not the label mapping learned
+interpretation**: Cluster 0 = Sand - 1, Cluster 1 = Limestone - 2, and Cluster 2 =
+Shale - 3. This is a display annotation only, not the label mapping learned
 from the training wells. The training-well majority mapping in the metrics file
 is Cluster 0 = sandstone and Clusters 1 and 2 = shale; therefore, the displayed
 interpretation should not be read as validation truth.

@@ -24,8 +24,8 @@ LITHOLOGY_COLORS = {
 
 USER_CLUSTER_LABELS = {
     0: ("Sand - 1", LITHOLOGY_COLORS["Sandstone"]),
-    1: ("Shale - 2", LITHOLOGY_COLORS["Shale"]),
-    2: ("Limestone - 3", LITHOLOGY_COLORS["Limestone"]),
+    1: ("Limestone - 2", LITHOLOGY_COLORS["Limestone"]),
+    2: ("Shale - 3", LITHOLOGY_COLORS["Shale"]),
 }
 
 
