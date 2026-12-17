@@ -15,6 +15,13 @@ The K-means cluster sweep tested 3–15 clusters. Three clusters had the highest
 unsupervised training silhouette score. An ARI label permutation test returned
 `p ≈ 0.005`.
 
+The K-means track in the figure uses the requested **user-defined visual
+interpretation**: Cluster 0 = Shale - 1, Cluster 1 = Sand - 2, and Cluster 2 =
+Limestone - 3. This is a display annotation only, not the label mapping learned
+from the training wells. The training-well majority mapping in the metrics file
+is Cluster 0 = sandstone and Clusters 1 and 2 = shale; therefore, the displayed
+interpretation should not be read as validation truth.
+
 Held-out wells: 15/9-14, 25/11-24, and 35/11-10.
 
 ![Multi-well held-out validation](multi_well_validation.png)

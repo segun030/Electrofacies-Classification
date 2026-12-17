@@ -22,6 +22,12 @@ LITHOLOGY_COLORS = {
     "Unmapped": "#bbbbbb",
 }
 
+USER_CLUSTER_LABELS = {
+    0: ("Shale - 1", LITHOLOGY_COLORS["Shale"]),
+    1: ("Sand - 2", LITHOLOGY_COLORS["Sandstone"]),
+    2: ("Limestone - 3", LITHOLOGY_COLORS["Limestone"]),
+}
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -75,13 +81,17 @@ def add_cluster_track(ax, depth, cluster_ids, title):
     cmap = plt.cm.tab10
     for cluster_id in ids:
         mask = np.asarray(cluster_ids) == cluster_id
+        display_name, color = USER_CLUSTER_LABELS.get(
+            int(cluster_id),
+            (f"Cluster {int(cluster_id)}", cmap(int(cluster_id) % 10)),
+        )
         ax.scatter(
             np.zeros(mask.sum()),
             np.asarray(depth)[mask],
             s=14,
-            color=cmap(int(cluster_id) % 10),
+            color=color,
             marker="s",
-            label=f"Cluster {int(cluster_id)}",
+            label=display_name,
         )
     ax.set_xlim(-0.5, 0.5)
     ax.set_xticks([])
@@ -121,7 +131,7 @@ def main() -> None:
         axes[4],
         depth,
         data["kmeans_cluster_id"].to_numpy(),
-        "K-means Cluster ID",
+        "K-means Classes*",
     )
     if "random_forest_predicted_lithology" in data:
         add_class_track(
@@ -132,7 +142,8 @@ def main() -> None:
         )
     axes[0].set_ylabel("Measured depth (m)")
     fig.suptitle(
-        f"Held-Out Well {args.well_id}: Real Logs and K-means Prediction",
+        f"Held-Out Well {args.well_id}: Real Logs and K-means Prediction\n"
+        "*User-defined cluster interpretation",
         fontsize=14,
     )
 
