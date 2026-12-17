@@ -129,6 +129,32 @@ python scripts/plot_real_validation.py \
   --output docs/real_well_validation.png
 ```
 
+## Independent-well retraining
+
+For the multi-well workflow, retrain K-means and Random Forest on one set of
+real wells and hold out other wells for evaluation:
+
+```bash
+python scripts/validate_multiple_real_wells.py \
+  --input-dir data/real_wells \
+  --features GR RHOB NPHI \
+  --target FORCE_2020_LITHOFACIES_LITHOLOGY \
+  --test-fraction 0.25 \
+  --cluster-start 5 \
+  --cluster-end 12 \
+  --permutations 200
+
+python scripts/plot_multi_well_validation.py \
+  --input outputs/multi_well_validation/held_out_well_predictions.csv \
+  --well-id 15_9-14 \
+  --output docs/multi_well_validation.png
+```
+
+On the included real-well run, the K-means silhouette sweep selected 6
+clusters; the held-out Adjusted Rand Score permutation p-value was about
+0.005. Random Forest retrained on the same wells reached 59.6% held-out
+accuracy. These are independent-well results, not synthetic benchmark results.
+
 The validation trains on the upper 75% of measured depth and holds out the
 lower 25%. It reports K-means cluster purity, mapped lithology accuracy, and
 Adjusted Rand Score, plus an optional Random Forest comparison. This is a

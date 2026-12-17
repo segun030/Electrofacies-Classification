@@ -49,6 +49,28 @@ held-out wells, intervals, or geological units not used during fitting.
 
 ## Real-well validation
 
+For independent-well validation, retrain K-means on a subset of real wells and
+evaluate it on wells that were not used for clustering or cluster-to-lithology
+mapping:
+
+```bash
+python scripts/validate_multiple_real_wells.py \
+  --input-dir data/real_wells \
+  --features GR RHOB NPHI \
+  --test-fraction 0.25 \
+  --cluster-start 5 \
+  --cluster-end 12 \
+  --permutations 200
+```
+
+This is the recommended validation mode for the current repository. The
+previous within-well depth holdout is not an independent-well test.
+The script retrains K-means on the training wells and tests both K-means and
+Random Forest on held-out wells. It sweeps cluster counts and selects the
+unsupervised model with the highest training-silhouette score, while reporting
+held-out Adjusted Rand Score and mapped lithology accuracy. Permuting held-out
+reference labels gives a p-value for cluster/reference association.
+
 The FORCE 2020 well 15/9-23 validation uses GR, RHOB, NPHI, RDEP, and PEF as
 the log features. FORCE 2020 lithology codes are reference labels, not model
 inputs. The K-means model is trained on the upper 75% of measured depth and
