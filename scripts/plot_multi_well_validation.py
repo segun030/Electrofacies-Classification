@@ -70,6 +70,32 @@ def add_class_track(ax, depth, names, title):
     )
 
 
+def add_cluster_track(ax, depth, cluster_ids, title):
+    ids = sorted(np.unique(cluster_ids))
+    cmap = plt.cm.tab10
+    for cluster_id in ids:
+        mask = np.asarray(cluster_ids) == cluster_id
+        ax.scatter(
+            np.zeros(mask.sum()),
+            np.asarray(depth)[mask],
+            s=14,
+            color=cmap(int(cluster_id) % 10),
+            marker="s",
+            label=f"Cluster {int(cluster_id)}",
+        )
+    ax.set_xlim(-0.5, 0.5)
+    ax.set_xticks([])
+    ax.set_title(title)
+    ax.invert_yaxis()
+    ax.grid(True, alpha=0.25)
+    ax.legend(
+        loc="lower left",
+        bbox_to_anchor=(1.02, 0),
+        fontsize=7,
+        frameon=True,
+    )
+
+
 def main() -> None:
     args = parse_args().parse_args()
     data = pd.read_csv(args.input)
@@ -80,7 +106,7 @@ def main() -> None:
 
     depth = data["depth_m"].to_numpy()
     fig, axes = plt.subplots(
-        1, 6, figsize=(15, 9), sharey=True, constrained_layout=True
+        1, 6, figsize=(16, 9), sharey=True, constrained_layout=True
     )
     add_track(axes[0], depth, data["GR"], "Gamma Ray", "GR\nAPI")
     add_track(axes[1], depth, data["RHOB"], "Bulk Density", "RHOB\ng/cm3")
@@ -91,11 +117,11 @@ def main() -> None:
         data["reference_lithology"].astype(str),
         "Reference Lithology",
     )
-    add_class_track(
+    add_cluster_track(
         axes[4],
         depth,
-        data["kmeans_predicted_lithology"].astype(str),
-        "K-means Predicted",
+        data["kmeans_cluster_id"].to_numpy(),
+        "K-means Cluster ID",
     )
     if "random_forest_predicted_lithology" in data:
         add_class_track(

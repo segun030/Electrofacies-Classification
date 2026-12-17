@@ -15,6 +15,7 @@ from sklearn.metrics import (
     silhouette_score,
 )
 from sklearn.model_selection import train_test_split
+from sklearn.model_selection import GridSearchCV, GroupKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -56,9 +57,9 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="Evaluate only this K; otherwise sweep --cluster-start through --cluster-end",
     )
-    parser.add_argument("--cluster-start", type=int, default=5)
-    parser.add_argument("--cluster-end", type=int, default=12)
-    parser.add_argument("--n-estimators", type=int, default=300)
+    parser.add_argument("--cluster-start", type=int, default=3)
+    parser.add_argument("--cluster-end", type=int, default=15)
+    parser.add_argument("--n-estimators", type=int, default=None)
     parser.add_argument("--permutations", type=int, default=200)
     parser.add_argument("--test-fraction", type=float, default=0.25)
     parser.add_argument("--random-state", type=int, default=42)
@@ -238,14 +239,13 @@ def main() -> None:
         for code in y_test
     ]
 
-    rf = Pipeline(
+    rf_pipeline = Pipeline(
         [
             ("imputer", SimpleImputer(strategy="median")),
             ("scaler", StandardScaler()),
             (
                 "classifier",
                 RandomForestClassifier(
-                    n_estimators=args.n_estimators,
                     random_state=args.random_state,
                     class_weight="balanced",
                     n_jobs=-1,
@@ -253,7 +253,26 @@ def main() -> None:
             ),
         ]
     )
-    rf.fit(x_train, y_train)
+    rf_search = GridSearchCV(
+        rf_pipeline,
+        param_grid={
+            "classifier__n_estimators": [100, 300],
+            "classifier__max_depth": [12, None],
+            "classifier__min_samples_leaf": [1, 4],
+            "classifier__max_features": ["sqrt"],
+        },
+        scoring="balanced_accuracy",
+        cv=GroupKFold(n_splits=min(3, train["well_id"].nunique())),
+        n_jobs=-1,
+        refit=True,
+        error_score="raise",
+    )
+    rf_search.fit(
+        x_train,
+        y_train,
+        groups=train["well_id"].to_numpy(),
+    )
+    rf = rf_search.best_estimator_
     rf_predictions = rf.predict(x_test)
     test["random_forest_predicted_lithology_code"] = rf_predictions
     test["random_forest_predicted_lithology"] = [
@@ -286,7 +305,21 @@ def main() -> None:
             best["held_out_mapped_balanced_accuracy"],
         "cluster_to_lithology_code": cluster_to_code,
         "random_forest": {
-            "n_estimators": args.n_estimators,
+            "grid_search": {
+                "cv": "GroupKFold",
+                "n_splits": min(3, train["well_id"].nunique()),
+                "scoring": "balanced_accuracy",
+                "best_parameters": rf_search.best_params_,
+                "best_cv_score": float(rf_search.best_score_),
+            },
+            "n_estimators":
+                rf_search.best_params_["classifier__n_estimators"],
+            "max_depth":
+                rf_search.best_params_["classifier__max_depth"],
+            "min_samples_leaf":
+                rf_search.best_params_["classifier__min_samples_leaf"],
+            "max_features":
+                rf_search.best_params_["classifier__max_features"],
             "accuracy": rf_accuracy,
             "balanced_accuracy": rf_balanced_accuracy,
         },

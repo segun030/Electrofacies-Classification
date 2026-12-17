@@ -20,10 +20,19 @@ facies-by-well maps, and interactive filtering.
 ## Optional supervised comparison: Random Forest
 
 Random Forest remains available through `--method random-forest` or
-`--method both`. It uses median imputation, standard scaling, stratified
-splitting, and a balanced 300-tree ensemble. Random Forest metrics are reported
-only for comparison and should not be described as the primary method unless
-the repository workflow is changed accordingly.
+`--method both`. It uses median imputation, standard scaling, and balanced
+class weights. The number of trees, maximum depth, minimum leaf size, and
+feature sampling strategy can be tuned by grid search to reduce overfitting
+and improve generalization across wells.
+
+For independent-well validation, `validate_multiple_real_wells.py` uses
+`GridSearchCV` with `GroupKFold`, keeping entire wells in each cross-validation
+fold. It tunes `n_estimators`, `max_depth`, `min_samples_leaf`, and
+`max_features` against balanced accuracy. This matters because increasing tree
+depth or decreasing leaf size can create too many leaves and memorize well-
+specific patterns, while undersized ensembles or overly shallow trees can
+underfit. Documenting the selected parameters makes Random Forest results
+auditable and prevents use of an arbitrary 300-tree default.
 
 ## Train/test considerations
 
@@ -58,18 +67,26 @@ python scripts/validate_multiple_real_wells.py \
   --input-dir data/real_wells \
   --features GR RHOB NPHI \
   --test-fraction 0.25 \
-  --cluster-start 5 \
-  --cluster-end 12 \
+  --cluster-start 3 \
+  --cluster-end 15 \
   --permutations 200
 ```
 
 This is the recommended validation mode for the current repository. The
 previous within-well depth holdout is not an independent-well test.
 The script retrains K-means on the training wells and tests both K-means and
-Random Forest on held-out wells. It sweeps cluster counts and selects the
-unsupervised model with the highest training-silhouette score, while reporting
-held-out Adjusted Rand Score and mapped lithology accuracy. Permuting held-out
-reference labels gives a p-value for cluster/reference association.
+Random Forest on held-out wells. It sweeps cluster counts from 3 through 15
+and selects the unsupervised model with the highest training-silhouette score,
+while reporting held-out Adjusted Rand Score and mapped lithology accuracy.
+Permuting held-out reference labels gives a p-value for cluster/reference
+association.
+
+The Random Forest is tuned with `GridSearchCV` and `GroupKFold`, so each CV
+fold contains complete wells rather than randomly mixing samples from the same
+well. The search covers tree count, maximum depth, minimum leaf size, and
+maximum feature fraction using balanced accuracy. This tuning is important
+because 300 trees or unrestricted depth can create excessive leaves and model
+well-specific noise; pruning and larger leaves can improve held-out behavior.
 
 The FORCE 2020 well 15/9-23 validation uses GR, RHOB, NPHI, RDEP, and PEF as
 the log features. FORCE 2020 lithology codes are reference labels, not model

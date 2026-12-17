@@ -5,64 +5,99 @@
     "RHOB",
     "NPHI"
   ],
-  "selected_n_clusters": 6,
+  "selected_n_clusters": 3,
   "cluster_selection": "highest unsupervised train silhouette in requested sweep",
   "cluster_sweep": [
     {
+      "n_clusters": 3,
+      "train_silhouette": 0.3842052274570312,
+      "held_out_adjusted_rand_score": 0.2067800302409855,
+      "held_out_mapped_accuracy": 0.4934221318198222,
+      "held_out_mapped_balanced_accuracy": 0.17589914082362035
+    },
+    {
+      "n_clusters": 4,
+      "train_silhouette": 0.37337566691900254,
+      "held_out_adjusted_rand_score": 0.14395353501726801,
+      "held_out_mapped_accuracy": 0.4753452970703061,
+      "held_out_mapped_balanced_accuracy": 0.1653366057371186
+    },
+    {
       "n_clusters": 5,
-      "train_silhouette": 0.32474292258609855,
+      "train_silhouette": 0.3287124389443689,
       "held_out_adjusted_rand_score": 0.13600404391343016,
       "held_out_mapped_accuracy": 0.4672090810668941,
       "held_out_mapped_balanced_accuracy": 0.16029227081667152
     },
     {
       "n_clusters": 6,
-      "train_silhouette": 0.331041988788125,
+      "train_silhouette": 0.3288485438079173,
       "held_out_adjusted_rand_score": 0.13682831723372868,
       "held_out_mapped_accuracy": 0.4670122371313277,
       "held_out_mapped_balanced_accuracy": 0.1601793530208269
     },
     {
       "n_clusters": 7,
-      "train_silhouette": 0.32962752727727324,
+      "train_silhouette": 0.32761242769292703,
       "held_out_adjusted_rand_score": 0.17630856759010585,
       "held_out_mapped_accuracy": 0.4537908861257833,
       "held_out_mapped_balanced_accuracy": 0.15254242720256797
     },
     {
       "n_clusters": 8,
-      "train_silhouette": 0.3201979862783233,
+      "train_silhouette": 0.3184431773741966,
       "held_out_adjusted_rand_score": 0.199905071785038,
       "held_out_mapped_accuracy": 0.5048718874052689,
       "held_out_mapped_balanced_accuracy": 0.2963567946945227
     },
     {
       "n_clusters": 9,
-      "train_silhouette": 0.31697861747108735,
+      "train_silhouette": 0.31825371774319194,
       "held_out_adjusted_rand_score": 0.20534226330964006,
       "held_out_mapped_accuracy": 0.5073652439224435,
       "held_out_mapped_balanced_accuracy": 0.2973924827950092
     },
     {
       "n_clusters": 10,
-      "train_silhouette": 0.31529863221464544,
+      "train_silhouette": 0.31431762067875163,
       "held_out_adjusted_rand_score": 0.20278881003640378,
       "held_out_mapped_accuracy": 0.5636298021718448,
       "held_out_mapped_balanced_accuracy": 0.33157398901302676
     },
     {
       "n_clusters": 11,
-      "train_silhouette": 0.31513348867161556,
+      "train_silhouette": 0.31223278509752217,
       "held_out_adjusted_rand_score": 0.2023618086958698,
       "held_out_mapped_accuracy": 0.5631704996555231,
       "held_out_mapped_balanced_accuracy": 0.3320208013204376
     },
     {
       "n_clusters": 12,
-      "train_silhouette": 0.3093317144769668,
+      "train_silhouette": 0.30642084349355125,
       "held_out_adjusted_rand_score": 0.18592791512550474,
       "held_out_mapped_accuracy": 0.5646796364948656,
       "held_out_mapped_balanced_accuracy": 0.3327374318071663
+    },
+    {
+      "n_clusters": 13,
+      "train_silhouette": 0.3093343157719818,
+      "held_out_adjusted_rand_score": 0.18422871558741072,
+      "held_out_mapped_accuracy": 0.5558544667169713,
+      "held_out_mapped_balanced_accuracy": 0.32632452811673995
+    },
+    {
+      "n_clusters": 14,
+      "train_silhouette": 0.30494336226817315,
+      "held_out_adjusted_rand_score": 0.1775810045457475,
+      "held_out_mapped_accuracy": 0.552901807683475,
+      "held_out_mapped_balanced_accuracy": 0.32454307140569016
+    },
+    {
+      "n_clusters": 15,
+      "train_silhouette": 0.3073082245067874,
+      "held_out_adjusted_rand_score": 0.17491431111530314,
+      "held_out_mapped_accuracy": 0.5488665070043633,
+      "held_out_mapped_balanced_accuracy": 0.3219476493160579
     }
   ],
   "random_state": 42,
@@ -86,20 +121,32 @@
   "skipped_wells": [],
   "n_train_samples": 65987,
   "n_test_samples": 30481,
-  "held_out_adjusted_rand_score": 0.13682831723372868,
-  "held_out_mapped_accuracy": 0.4670122371313277,
-  "held_out_mapped_balanced_accuracy": 0.1601793530208269,
+  "held_out_adjusted_rand_score": 0.2067800302409855,
+  "held_out_mapped_accuracy": 0.4934221318198222,
+  "held_out_mapped_balanced_accuracy": 0.17589914082362035,
   "cluster_to_lithology_code": {
     "0": 30000,
     "1": 65000,
-    "2": 65000,
-    "3": 65000,
-    "4": 65000,
-    "5": 65000
+    "2": 65000
   },
   "random_forest": {
-    "n_estimators": 300,
-    "accuracy": 0.5959450149273318,
-    "balanced_accuracy": 0.37817580187457417
+    "grid_search": {
+      "cv": "GroupKFold",
+      "n_splits": 3,
+      "scoring": "balanced_accuracy",
+      "best_parameters": {
+        "classifier__max_depth": 12,
+        "classifier__max_features": "sqrt",
+        "classifier__min_samples_leaf": 4,
+        "classifier__n_estimators": 100
+      },
+      "best_cv_score": 0.3474761231547833
+    },
+    "n_estimators": 100,
+    "max_depth": 12,
+    "min_samples_leaf": 4,
+    "max_features": "sqrt",
+    "accuracy": 0.5593976575571667,
+    "balanced_accuracy": 0.41776898577786026
   }
 }

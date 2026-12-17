@@ -82,8 +82,8 @@ python scripts/validate_multiple_real_wells.py \
   --features GR RHOB NPHI \
   --target FORCE_2020_LITHOFACIES_LITHOLOGY \
   --test-fraction 0.25 \
-  --cluster-start 5 \
-  --cluster-end 12 \
+  --cluster-start 3 \
+  --cluster-end 15 \
   --permutations 200 \
   --output-dir outputs/multi_well_validation
 ```

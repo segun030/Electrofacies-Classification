@@ -8,10 +8,10 @@ features.
 
 | Method | Held-out result |
 | --- | --- |
-| K-means, 6 clusters | 46.7% mapped accuracy; ARI 0.137 |
-| Random Forest, 300 trees | 59.6% accuracy; 37.8% balanced accuracy |
+| K-means, 3 clusters | 49.3% mapped accuracy; ARI 0.207 |
+| Random Forest, 100 tuned trees | 55.9% accuracy; 41.8% balanced accuracy |
 
-The K-means cluster sweep tested 5–12 clusters. Six clusters had the highest
+The K-means cluster sweep tested 3–15 clusters. Three clusters had the highest
 unsupervised training silhouette score. An ARI label permutation test returned
 `p ≈ 0.005`.
 
