@@ -9,13 +9,14 @@ validation.
 
 ## Features
 
+- K-means clustering as the primary unsupervised electrofacies method
+- Optional majority-based mapping of clusters to reference facies labels
+- Optional Random Forest supervised comparison
+- TIBCO Spotfire-ready classified-well export
+- Synthetic multi-track well-log illustrations
 - Synthetic well-log dataset with five geological electrofacies
-- Stratified train/test splitting
 - Median or configurable imputation
 - Standard scaling
-- Random Forest classification
-- Accuracy, balanced accuracy, macro-precision, macro-recall, macro-F1,
-  confusion matrix, and classification report
 - Saved model pipeline and evaluation artifacts
 - Example notebook-ready tabular data format
 
@@ -29,6 +30,7 @@ docs/
   methodology.md
 scripts/
   generate_synthetic_data.py
+  plot_well_logs.py
   train_model.py
 src/electrofacies/
   features.py
@@ -59,21 +61,43 @@ python scripts/generate_synthetic_data.py \
   --random-state 42
 ```
 
-Train and evaluate the model:
+Run the primary K-means workflow:
 
 ```bash
 python scripts/train_model.py \
   --input data/example_well_logs.csv \
   --target facies \
+  --method kmeans \
+  --n-clusters 5 \
   --output-dir outputs
 ```
 
 The command writes:
 
-- `outputs/model.joblib`
+- `outputs/kmeans_model.joblib`
+- `outputs/classified_wells.csv` for analysis or TIBCO Spotfire import
 - `outputs/metrics.json`
-- `outputs/classification_report.txt`
-- `outputs/confusion_matrix.csv`
+
+Run both methods for a supervised comparison:
+
+```bash
+python scripts/train_model.py \
+  --input data/example_well_logs.csv \
+  --target facies \
+  --method both \
+  --n-clusters 5 \
+  --output-dir outputs
+```
+
+Create a multi-track well-log illustration:
+
+```bash
+python scripts/plot_well_logs.py \
+  --input outputs/classified_wells.csv \
+  --well-id demo_well_1 \
+  --classified-column classified_facies \
+  --output docs/well_log_illustration.png
+```
 
 ## Real well-log data
 
